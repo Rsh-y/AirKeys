@@ -1,0 +1,108 @@
+/* Homepage enhancements. The installer does not load this stylesheet. */
+.home-page .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.home-page .icon { width: 20px; height: 20px; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.home-page .eyebrow .icon { width: 16px; height: 16px; }
+.home-page .hero { gap: clamp(24px, 4vw, 54px); }
+.home-page .hero-art {
+  min-height: 420px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 43% 42%, #48563b 0%, #2d3627 42%, #1d201a 84%);
+  border-color: #414a38;
+  box-shadow: inset 0 1px 0 #c6dfa01a, 0 18px 60px #0002;
+}
+.home-page .hero-art::before {
+  content: ""; position: absolute; inset: 12% 14% 14%; z-index: -1;
+  background: #a6c484; opacity: .17; filter: blur(54px); border-radius: 50%;
+}
+.home-page .hero-art .art-grid { opacity: .32; mask-image: linear-gradient(to bottom, transparent 4%, black 65%); }
+.home-page .hero-art .screen { border-color: #424b39; box-shadow: 0 22px 42px #0009, 0 0 0 1px #a5bf8126; }
+.home-page .hero-art .screen.front { width: 59%; left: 8%; top: 7%; animation: home-float-front 8s ease-in-out infinite; }
+.home-page .hero-art .screen.back { width: 49%; left: 48%; top: 17%; animation: home-float-back 9s ease-in-out infinite; }
+.home-page .hero-pointer { position: absolute; top: 43%; left: 36%; color: #dbedc3; filter: drop-shadow(0 2px 5px #0009); animation: home-pointer 8s ease-in-out infinite; pointer-events: none; }
+.home-page .hero-pointer .icon { width: 22px; height: 22px; fill: #b8cf9c; stroke: #293322; stroke-width: 1.5; }
+@keyframes home-float-front { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-6px) rotate(-4deg); } }
+@keyframes home-float-back { 0%, 100% { transform: translateY(0) rotate(7deg); } 50% { transform: translateY(5px) rotate(6deg); } }
+@keyframes home-pointer {
+  0%, 15%, 100% { transform: translate(0, 0); opacity: .9; }
+  40% { transform: translate(28px, -18px); opacity: 1; }
+  65% { transform: translate(-12px, 19px); opacity: 1; }
+  85% { transform: translate(0, 0); opacity: .9; }
+}
+.home-page .feature-strip {
+  display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 0 0 30px;
+}
+.home-page .feature-strip a {
+  display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 99px; color: var(--muted);
+  font-size: 13px; font-weight: 650; transition: color .2s, border-color .2s, background .2s;
+}
+.home-page .feature-strip .icon { width: 16px; height: 16px; color: var(--accent); }
+.home-page .feature-strip a:hover { color: var(--text); border-color: #758765; background: #252b21; }
+.home-page .showcase {
+  border: 1px solid #40483a; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(125deg, #262c22, #20231e 65%);
+}
+.home-page .mode-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 12px;
+  background: #1d201b; border-bottom: 1px solid var(--line);
+}
+.home-page .mode-tabs button {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent;
+  border-radius: 10px; background: transparent; color: var(--muted); font: inherit;
+  font-size: 14px; font-weight: 650; padding: 9px 15px; cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.home-page .mode-tabs button:hover { color: var(--text); background: var(--surface); }
+.home-page .mode-tabs button[aria-selected="true"] { color: var(--accent); background: #343d2e; border-color: #526347; }
+.home-page .mode-tabs .icon { width: 17px; height: 17px; }
+.home-page .showcase-panel {
+  display: grid; grid-template-columns: .85fr 1.15fr; align-items: center;
+  gap: clamp(20px, 4vw, 54px); padding: clamp(20px, 4vw, 44px);
+}
+.home-page .showcase-panel[hidden] { display: none; }
+.home-page .showcase-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.home-page .showcase-copy h3 { font-size: clamp(30px, 4vw, 48px); line-height: 1.1; margin: 12px 0; letter-spacing: -.055em; }
+.home-page .showcase-copy p { max-width: 370px; color: var(--muted); font-size: 16px; }
+.home-page .showcase-visual {
+  display: grid; place-items: center; min-height: 370px; padding: 18px;
+  border: 1px solid #414b39; border-radius: 17px; overflow: hidden;
+  background-color: #1c211a;
+  background-image: linear-gradient(#63755320 1px, transparent 1px), linear-gradient(90deg, #63755320 1px, transparent 1px), radial-gradient(ellipse at center, #394631, #1c211a 75%);
+  background-size: 26px 26px, 26px 26px, auto;
+}
+.home-page .showcase-visual img { max-height: 370px; width: auto; max-width: 100%; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 12px 18px #0006); }
+.home-page .journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.home-page .journey-card {
+  background: linear-gradient(145deg, #262b22, var(--surface) 70%);
+  border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+  transition: transform .2s, border-color .2s;
+}
+.home-page .journey-card:hover { transform: translateY(-3px); border-color: #667858; }
+.home-page .journey-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.home-page .journey-top > span:last-child { color: #8d9883; font-size: 12px; font-weight: 750; letter-spacing: .1em; }
+.home-page .journey-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); background: #35402e; border: 1px solid #46573c; border-radius: 13px; }
+.home-page .journey-icon .icon { width: 23px; height: 23px; }
+.home-page .journey-card p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.home-page .faq-item { transition: border-color .2s, background .2s; }
+.home-page .faq-item:hover, .home-page .faq-item[open] { border-color: #536348; }
+.home-page .faq-item summary:focus-visible, .home-page .mode-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.home-page .faq-item[open] p { animation: home-faq-in .2s ease-out; }
+@keyframes home-faq-in { from { opacity: .5; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+.home-page .footer { padding-block: 26px; }
+.home-page .footer a:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .home-page .hero-art { min-height: 310px; }
+  .home-page .feature-strip { justify-content: flex-start; padding-bottom: 22px; }
+  .home-page .feature-strip a { padding: 7px 11px; }
+  .home-page .showcase-panel { grid-template-columns: 1fr; }
+  .home-page .showcase-visual { min-height: 260px; }
+  .home-page .showcase-visual img { max-height: 320px; }
+  .home-page .mode-tabs button { padding: 8px 10px; font-size: 13px; }
+  .home-page .journey-grid { grid-template-columns: 1fr; }
+  .home-page .nav { flex-wrap: wrap; padding-block: 10px; gap: 8px 16px; }
+  .home-page .nav nav { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page *, .home-page *::before, .home-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

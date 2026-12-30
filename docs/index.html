@@ -7,15 +7,30 @@
   <meta name="description" content="AirKeys turns your phone into a keyboard, touchpad, presenter and gamepad for your computer.">
   <link rel="icon" href="assets/airkeys.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css?v=0.1.1b">
+  <link rel="stylesheet" href="assets/homepage.css">
+  <script src="assets/homepage.js" defer></script>
+  <noscript><style>.home-page .mode-tabs { display: none; }</style></noscript>
   <title>AirKeys — Your pocket control deck</title>
 </head>
-<body>
+<body class="home-page">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16h18m-9 0v5"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 7h8c3 0 4 2 5 5l1 4c.6 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.6 1-4-2l1-4c1-3 2-5 5-5Z"/><path d="M7 10v5m-2.5-2.5h5m6-2h.1m2.4 2.5h.1"/></symbol>
+    <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10m-9-9 3-3 3 2 3-3"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M8 22h8m-4-3v3"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 21V5m0 0-3 3m3-3 3 3m-3 8-5-4V9m5 4 5-4V6"/><circle cx="12" cy="21" r="1.5"/><circle cx="7" cy="8" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 6L5 3Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="34" height="34">AirKeys</a>
       <nav aria-label="Main navigation">
         <a href="#controls">Controls</a>
+        <a href="#how-it-works">How it works</a>
         <a href="#faq">FAQ</a>
         <a href="install.html">Installer</a>
         <a href="https://github.com/Rsh-y/AirKeys">GitHub <span aria-hidden="true">↗</span></a>
@@ -37,29 +52,83 @@
       <div class="hero-art" aria-label="AirKeys interface previews">
         <div class="art-grid"></div>
         <div class="screen back"><img src="screenshots/presenter.jpg" alt="Presenter controls preview"></div>
-        <div class="screen front"><img src="screenshots/remote.jpg" alt="Remote touchpad and keyboard preview"></div>
+        <div class="screen front"><img src="screenshots/remote.jpg" alt="Remote touchpad and keyboard preview"><span class="hero-pointer" aria-hidden="true"><svg class="icon"><use href="#i-pointer"/></svg></span></div>
         <span class="art-tag">WEB INTERFACE</span>
       </div>
     </section>
+    <nav class="feature-strip wrap" aria-label="Explore AirKeys controls">
+      <a href="#mode-remote" data-mode-link="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</a>
+      <a href="#mode-gamepad" data-mode-link="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</a>
+      <a href="#mode-presenter" data-mode-link="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</a>
+      <a href="#mode-tv" data-mode-link="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</a>
+      <a href="#mode-pad" data-mode-link="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</a>
+    </nav>
     <section class="section wrap" id="controls">
       <div class="section-heading">
-        <div class="eyebrow">THE CONTROL DECK</div>
+        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> THE CONTROL DECK</div>
         <h2>One interface, many ways to control.</h2>
-        <p>Choose a mode from the menu and keep the controls you need close at hand.</p>
+        <p>Explore each mode to see what your phone can do.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <img src="screenshots/remote.jpg" alt="AirKeys Remote interface" loading="lazy">
-          <div class="card-copy"><h3>Remote &amp; Pad</h3><p>Type with your phone, paste text, move the pointer and scroll with touch gestures.</p></div>
+      <div class="showcase">
+        <div class="mode-tabs" role="tablist" aria-label="Control modes">
+          <button type="button" role="tab" id="tab-remote" aria-controls="mode-remote" data-mode="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</button>
+          <button type="button" role="tab" id="tab-gamepad" aria-controls="mode-gamepad" data-mode="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</button>
+          <button type="button" role="tab" id="tab-presenter" aria-controls="mode-presenter" data-mode="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</button>
+          <button type="button" role="tab" id="tab-tv" aria-controls="mode-tv" data-mode="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</button>
+          <button type="button" role="tab" id="tab-pad" aria-controls="mode-pad" data-mode="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</button>
+        </div>
+        <article class="showcase-panel" id="mode-remote" role="tabpanel" aria-labelledby="tab-remote" tabindex="0">
+          <div class="showcase-copy">
+            <div class="eyebrow">MODE 01 / 05</div>
+            <h3>Remote</h3>
+            <p>Type with your phone, paste text and control your computer’s pointer and media.</p>
+          </div>
+          <div class="showcase-visual"><img src="screenshots/remote.jpg" alt="Remote interface screenshot" loading="lazy"></div>
         </article>
-        <article class="card">
-          <img src="screenshots/gamepad.jpg" alt="AirKeys Gamepad interface" loading="lazy">
-          <div class="card-copy"><h3>Gamepad</h3><p>Use sticks, face buttons, bumpers and triggers in a familiar layout. Games need generic HID support.</p></div>
+        <article class="showcase-panel" id="mode-gamepad" role="tabpanel" aria-labelledby="tab-gamepad" tabindex="0">
+          <div class="showcase-copy">
+            <div class="eyebrow">MODE 02 / 05</div>
+            <h3>Gamepad</h3>
+            <p>Use sticks, face buttons, bumpers and triggers in a familiar layout. Games need generic HID support.</p>
+          </div>
+          <div class="showcase-visual"><img src="screenshots/gamepad.jpg" alt="Gamepad interface screenshot" loading="lazy"></div>
         </article>
-        <article class="card">
-          <img src="screenshots/presenter.jpg" alt="AirKeys Presenter interface" loading="lazy">
-          <div class="card-copy"><h3>Presenter &amp; TV</h3><p>Advance slides with a counter and timer, or navigate menus and playback controls.</p></div>
+        <article class="showcase-panel" id="mode-presenter" role="tabpanel" aria-labelledby="tab-presenter" tabindex="0">
+          <div class="showcase-copy">
+            <div class="eyebrow">MODE 03 / 05</div>
+            <h3>Presenter</h3>
+            <p>Advance slides, track your slide number and keep an eye on the presentation timer.</p>
+          </div>
+          <div class="showcase-visual"><img src="screenshots/presenter.jpg" alt="Presenter interface screenshot" loading="lazy"></div>
         </article>
+        <article class="showcase-panel" id="mode-tv" role="tabpanel" aria-labelledby="tab-tv" tabindex="0">
+          <div class="showcase-copy">
+            <div class="eyebrow">MODE 04 / 05</div>
+            <h3>TV</h3>
+            <p>Navigate menus and control playback with a compact remote layout.</p>
+          </div>
+          <div class="showcase-visual"><img src="assets/tv-preview.svg" alt="Illustration of TV remote controls" loading="lazy"></div>
+        </article>
+        <article class="showcase-panel" id="mode-pad" role="tabpanel" aria-labelledby="tab-pad" tabindex="0">
+          <div class="showcase-copy">
+            <div class="eyebrow">MODE 05 / 05</div>
+            <h3>Pad</h3>
+            <p>Move the pointer, click, drag and scroll with touch gestures.</p>
+          </div>
+          <div class="showcase-visual"><img src="assets/pad-preview.svg" alt="Illustration of a touchpad surface" loading="lazy"></div>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap how-section" id="how-it-works">
+      <div class="section-heading">
+        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg> GETTING STARTED</div>
+        <h2>From board to control deck.</h2>
+        <p>Three steps to get your phone working with your computer.</p>
+      </div>
+      <div class="journey-grid">
+        <article class="journey-card"><div class="journey-top"><span class="journey-icon"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg></span><span>01</span></div><h3>Flash</h3><p>Install AirKeys on your XIAO ESP32-S3 using the browser installer.</p></article>
+        <article class="journey-card"><div class="journey-top"><span class="journey-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span>02</span></div><h3>Connect</h3><p>Open the AirKeys control page on your phone once the board is ready.</p></article>
+        <article class="journey-card"><div class="journey-top"><span class="journey-icon"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg></span><span>03</span></div><h3>Control</h3><p>Connect the board to your computer and choose a mode from the menu.</p></article>
       </div>
     </section>
     <section class="section wrap" id="faq">
@@ -95,7 +164,7 @@
   </main>
   <footer class="wrap footer">
     <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="26" height="26">AirKeys</a>
-    <span>MIT License</span>
+    <span>v0.1.1 · MIT License</span>
     <a href="https://github.com/Rsh-y/AirKeys">Source on GitHub ↗</a>
   </footer>
 </body>
