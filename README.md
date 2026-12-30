@@ -4,6 +4,7 @@
   <p><strong>Turn your phone into a keyboard, touchpad, presenter and gamepad.</strong></p>
   <p>One browser interface for controlling your computer over USB.</p>
   <p>
+    <a href="https://rsh-y.github.io/AirKeys/">Website &amp; installer</a> ·
     <a href="#features">Features</a> ·
     <a href="#screenshots">Screenshots</a> ·
     <a href="#getting-started">Getting started</a> ·
@@ -55,8 +56,8 @@ The gamepad uses generic USB HID. Games may need manual button mapping, and XInp
 
 ## Getting started
 
-1. Download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
-2. Flash the board using the instructions in the archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
+1. Open the [AirKeys web installer](https://rsh-y.github.io/AirKeys/) in desktop Chrome or Edge, or download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
+2. Flash the board using the web installer or the instructions in the archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
 3. Connect to the AirKeys Wi-Fi network and open the setup page. If the captive page does not open, try http://10.0.0.1.
 4. Complete the setup prompts and pair the browser with the board.
 5. Connect the native USB OTG interface to the host and choose a control from the menu.
@@ -100,6 +101,7 @@ For an existing installation with the same partition table, the app and LittleFS
 - firmware/ contains the ESP-IDF application, components and partition table.
 - web/ contains the Preact and TypeScript interface and its build configuration.
 - tests/ contains firmware host test sources. Web test sources are alongside the web code.
+- docs/ contains the GitHub Pages website, browser installer and screenshots.
 
 ## License
 

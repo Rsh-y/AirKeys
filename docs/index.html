@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171816">
+  <meta name="description" content="AirKeys turns your phone into a keyboard, touchpad, presenter and gamepad for your computer.">
+  <link rel="icon" href="assets/airkeys.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <script src="assets/site.js" defer></script>
+  <title>AirKeys — Your pocket control deck</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="34" height="34">AirKeys</a>
+      <nav aria-label="Main navigation">
+        <a href="#controls">Controls</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/Rsh-y/AirKeys">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> AIRKEYS · v0.1.0</div>
+        <h1>Your phone.<br><span>Your control deck.</span></h1>
+        <p class="lead">Type, point, present and play from one browser interface. AirKeys turns a small ESP32-S3 board into a USB input device for your computer.</p>
+        <div class="actions">
+          <a class="primary" href="#install">Install AirKeys <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#controls">Explore controls</a>
+        </div>
+        <p class="hero-note"><span class="mini-dot"></span> For XIAO ESP32-S3 · 8 MB flash</p>
+      </div>
+      <div class="hero-art" aria-label="AirKeys interface previews">
+        <div class="art-grid"></div>
+        <div class="screen back"><img src="screenshots/presenter.jpg" alt="Presenter controls preview"></div>
+        <div class="screen front"><img src="screenshots/remote.jpg" alt="Remote touchpad and keyboard preview"></div>
+        <span class="art-tag">WEB INTERFACE</span>
+      </div>
+    </section>
+    <section class="section wrap" id="controls">
+      <div class="section-heading">
+        <div class="eyebrow">THE CONTROL DECK</div>
+        <h2>One interface, many ways to control.</h2>
+        <p>Choose a mode from the menu and keep the controls you need close at hand.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="screenshots/remote.jpg" alt="AirKeys Remote interface" loading="lazy">
+          <div class="card-copy"><h3>Remote &amp; Pad</h3><p>Type with your phone, paste text, move the pointer and scroll with touch gestures.</p></div>
+        </article>
+        <article class="card">
+          <img src="screenshots/gamepad.jpg" alt="AirKeys Gamepad interface" loading="lazy">
+          <div class="card-copy"><h3>Gamepad</h3><p>Use sticks, face buttons, bumpers and triggers in a familiar layout. Games need generic HID support.</p></div>
+        </article>
+        <article class="card">
+          <img src="screenshots/presenter.jpg" alt="AirKeys Presenter interface" loading="lazy">
+          <div class="card-copy"><h3>Presenter &amp; TV</h3><p>Advance slides with a counter and timer, or navigate menus and playback controls.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap" id="install">
+      <div class="install-panel">
+        <div class="eyebrow"><span class="dot"></span> BROWSER INSTALLER</div>
+        <h2>Flash AirKeys</h2>
+        <p>Connect your board to your computer with a USB data cable. Use desktop Chrome or Edge and select the board’s serial port when prompted.</p>
+        <div class="notice"><strong>Check your board first.</strong> This image is only for the Seeed Studio XIAO ESP32-S3 with 8 MB flash. Chip detection cannot verify the board model. Factory installation overwrites existing settings.</div>
+        <label class="confirm"><input id="board-confirm" type="checkbox"> <span>I have the XIAO ESP32-S3 with 8 MB flash and understand this factory install removes existing settings.</span></label>
+        <div class="actions install-actions">
+          <esp-web-install-button manifest="manifest.json">
+            <button slot="activate" id="install-button" class="primary" disabled>Install AirKeys <span aria-hidden="true">→</span></button>
+            <span slot="unsupported" class="browser-message">This browser does not support Web Serial. Open this page in desktop Chrome or Edge.</span>
+            <span slot="not-allowed" class="browser-message">Open this page over HTTPS to use the installer.</span>
+          </esp-web-install-button>
+          <a class="secondary" href="https://github.com/Rsh-y/AirKeys/releases/latest">Download release ↗</a>
+        </div>
+        <noscript><p>JavaScript is required for browser installation. You can download the release instead.</p></noscript>
+      </div>
+      <div class="steps">
+        <div><span>01</span><h3>Connect</h3><p>Plug the board into your computer using a data cable.</p></div>
+        <div><span>02</span><h3>Install</h3><p>Confirm the board model, then choose its serial port.</p></div>
+        <div><span>03</span><h3>Open AirKeys</h3><p>Follow the board’s setup prompts and open its web interface.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="26" height="26">AirKeys</a>
+    <span>MIT License</span>
+    <a href="https://github.com/Rsh-y/AirKeys">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>
