@@ -12,7 +12,7 @@
     <a href="LICENSE">License</a>
   </p>
   <p>
-    <a href="https://github.com/Rsh-y/AirKeys/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-66845b" alt="Release 0.1.0"></a>
+    <a href="https://github.com/Rsh-y/AirKeys/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.1-66845b" alt="Release 0.1.1"></a>
     <img src="https://img.shields.io/badge/board-XIAO%20ESP32--S3-52734d" alt="XIAO ESP32-S3">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   </p>
@@ -44,7 +44,8 @@ Screenshots show the interface in a local preview. The connection indicator refl
 ### Tools
 
 - **Macros.** Create repeatable input sequences in the browser and save a script to the board.
-- **Vault.** Access the device's vault from the Tools section.
+- **Vault.** Store logins, emails, and phone numbers encrypted onboard with AES-256-GCM (PBKDF2-HMAC-SHA256) and autotype them over USB.
+- **Installable Phone App & Thermal Protection.** Add AirKeys to your phone's Home Screen from **Settings**, and monitor real-time ESP32-S3 temperature with automatic `95 °C` thermal shutdown.
 
 ## Hardware and compatibility
 
@@ -56,13 +57,16 @@ The gamepad uses generic USB HID. Games may need manual button mapping, and XInp
 
 ## Getting started
 
-1. Open the [AirKeys web installer](https://rsh-y.github.io/AirKeys/#install) in desktop Chrome or Edge, or download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
-2. In the web installer, connect via Web Serial, select the firmware profile and confirm the board before installing. The page shows progress and an expandable installation log. Alternatively, follow the instructions in the release archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
-3. Connect to the AirKeys Wi-Fi network and open the setup page. If the captive page does not open, try http://10.0.0.1.
-4. Complete the setup prompts and pair the browser with the board.
-5. Connect the native USB OTG interface to the host and choose a control from the menu.
+1. Open the [AirKeys browser installer](https://rsh-y.github.io/AirKeys/install.html) in desktop Chrome or Edge, or download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest).
+2. Put your XIAO ESP32-S3 into bootloader mode (hold **BOOT**, press and release **RESET**, then release **BOOT**), click **Connect via Web Serial**, select the firmware version, confirm your board, and click **Install AirKeys**.
+3. Once installation completes, press **RESET** on the board, connect your phone or computer to the **`AirKeys`** Wi-Fi network using password **`airkeys123`**, and open **`http://10.0.0.1`** (or **`http://airkeys.local`**).
+4. On first setup, customize your Wi-Fi **SSID** (default `AirKeys`) and **password** (8–63 characters) while holding the board's **BOOT** button, then tap **Save and secure AirKeys** and reconnect with your new credentials.
+5. Keep the board connected over USB-OTG to the host computer and choose a control from the menu.
 
-A fresh board may need initial device provisioning before Wi-Fi is available. The release contains no device-specific provisioning data.
+## Recovery & factory reset
+
+- **Forgot your Wi-Fi password?** Press and release **BOOT** **5 times within 5 seconds** while AirKeys is running to reset the SSID and password back to `AirKeys` / `airkeys123` without erasing your Vault or macros.
+- **Full factory reset:** Either use **Settings → Factory reset everything** (while holding **BOOT**), or **press and hold `BOOT` continuously for ~20 seconds** while AirKeys is running until the board reboots. This wipes all Vault entries, macros, pairings, and Wi-Fi settings back to a clean fresh-install state.
 
 ## Build from source
 
