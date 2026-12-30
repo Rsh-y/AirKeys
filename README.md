@@ -1,27 +1,23 @@
-# AirKeys
-
-**Release compatibility:** The prebuilt images are exclusively for the Seeed Studio XIAO ESP32-S3 with 8 MB flash. Do not flash them to other ESP32 boards.
-
-**Put your favorite controls in your pocket.** AirKeys turns your phone into a versatile remote for your computer. Type with your phone keyboard, move the pointer with a touchpad, control media, or pick up a familiar gamepad layout all from one web interface.
-
-Present slides from across the room with a timer and slide counter, navigate a TV interface, or save repeatable actions as macros. Connect to AirKeys over Wi-Fi, open the page in your browser, and get straight to the controls.
-
-AirKeys runs on a Seeed Studio XIAO ESP32-S3 and sends input over USB. The computer you control needs no companion app.
-
-## Controls
-
-- **Remote** offers phone typing, an on-screen keyboard, paste and media controls.
-- **Pad** provides pointer movement, clicking, dragging and scrolling.
-- **Gamepad** provides sticks, a directional pad, face buttons, shoulders and triggers.
-- **TV** provides navigation, playback and number controls.
-- **Presenter** sends slide commands and includes a local slide counter and timer. Reset returns the counter to 01.
-- **Vault** and **Macros** are available under Tools. Macro drafts can be edited in the browser and saved to the device.
-
-The menu groups controls, modes and tools. Settings remains available at the bottom of the menu.
+<div align="center">
+  <img src="web/public/icon.svg" width="96" alt="AirKeys logo">
+  <h1>AirKeys</h1>
+  <p><strong>Turn your phone into a keyboard, touchpad, presenter and gamepad.</strong></p>
+  <p>One browser interface for controlling your computer over USB.</p>
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#build-from-source">Build</a> ·
+    <a href="LICENSE">License</a>
+  </p>
+  <p>
+    <a href="https://github.com/Rsh-y/AirKeys/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-66845b" alt="Release 0.1.0"></a>
+    <img src="https://img.shields.io/badge/board-XIAO%20ESP32--S3-52734d" alt="XIAO ESP32-S3">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  </p>
+</div>
 
 ## Screenshots
-
-The screenshots show the web interface in a local preview. The connection indicator reflects the offline preview.
 
 | Remote | Navigation |
 | --- | --- |
@@ -29,29 +25,49 @@ The screenshots show the web interface in a local preview. The connection indica
 | **Presenter** | **Gamepad** |
 | <img src="docs/screenshots/presenter.jpg" alt="AirKeys Presenter counter and controls" width="340"> | <img src="docs/screenshots/gamepad.jpg" alt="AirKeys gamepad controls" width="340"> |
 
+Screenshots show the interface in a local preview. The connection indicator reflects the offline preview.
+
+## Features
+
+### Keyboard and pointer
+
+- **Remote.** Type with your phone keyboard, switch to an on-screen keyboard, paste text and adjust media controls.
+- **Pad.** Move the pointer, click, drag and scroll with touch gestures.
+
+### Modes
+
+- **Gamepad.** Use two sticks, a directional pad, face buttons, bumpers and triggers in an Xbox-style layout.
+- **TV.** Navigate menus, control playback and enter numbers.
+- **Presenter.** Move between slides, keep track of the slide number and run a presentation timer. Reset the local counter to 01 whenever needed.
+
+### Tools
+
+- **Macros.** Create repeatable input sequences in the browser and save a script to the board.
+- **Vault.** Access the device's vault from the Tools section.
+
 ## Hardware and compatibility
 
-- Target board: Seeed Studio XIAO ESP32-S3 with 8 MB flash. The supplied partition layout requires 8 MB.
-- Use the ESP32-S3 native USB OTG connection for the computer you want to control. The USB serial/JTAG connection used for flashing is a separate interface.
-- The host needs standard USB HID support. Keyboard and mouse behavior depends on the host's keyboard layout and settings.
-- The gamepad is a generic USB HID gamepad with an Xbox-style layout. It is not an XInput device. Some games require manual button mapping or do not support generic HID gamepads.
-- Use a current phone or desktop browser with Wi-Fi access to the board. The local network does not need internet access.
-- Other ESP32 variants and boards may have different USB wiring, flash sizes or pin assignments. They are not covered by these images.
+**The prebuilt release supports only the Seeed Studio XIAO ESP32-S3 with 8 MB flash.** Other ESP32 boards may have different USB wiring, flash sizes or pin assignments.
+
+The host needs standard USB HID support. Connect through the board's native USB OTG interface for controls. The USB serial/JTAG interface used for flashing is separate.
+
+The gamepad uses generic USB HID. Games may need manual button mapping, and XInput-only games may not recognize it. Keyboard behavior also depends on the host's layout and settings.
 
 ## Getting started
 
-1. Flash the app and web filesystem as described below.
-2. Connect to the AirKeys Wi-Fi network and open the setup page. If the captive page does not open, try http://10.0.0.1.
-3. Complete the setup prompts and pair the browser with the board.
-4. Connect the board's native USB OTG interface to the host. Open a control from the menu and use it to send input.
+1. Download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
+2. Flash the board using the instructions in the archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
+3. Connect to the AirKeys Wi-Fi network and open the setup page. If the captive page does not open, try http://10.0.0.1.
+4. Complete the setup prompts and pair the browser with the board.
+5. Connect the native USB OTG interface to the host and choose a control from the menu.
 
-A fresh board may need initial device provisioning before its Wi-Fi interface is available. No device-specific provisioning data is included in this repository or the release images.
+A fresh board may need initial device provisioning before Wi-Fi is available. The release contains no device-specific provisioning data.
 
 ## Build from source
 
-Requirements are ESP-IDF 5.5 with ESP32-S3 support, Node.js 18 or newer, npm and Python 3. Install the ESP-IDF tools for the target before building. The first build needs internet access to download dependencies.
+You need ESP-IDF 5.5 with ESP32-S3 support, Node.js 18 or newer, npm and Python 3. The first build needs internet access to download dependencies.
 
-From the repository root, build the web interface first. The build generates the compressed files used by LittleFS.
+Build the web interface from the repository root.
 
     cd web
     npm ci
@@ -62,37 +78,15 @@ Activate your ESP-IDF environment, then build the firmware.
 
     idf.py -DIDF_TARGET=esp32s3 build
 
-The build produces the application and LittleFS images in firmware/build. Rebuild the web interface and firmware after changing web source files.
+The build produces the app and LittleFS images in firmware/build. Rebuild the web interface and firmware after changing web source files.
 
-## Flashing
+## Flash from source
 
-The release archive contains a combined factory image, separate images and checksums. The factory image overwrites NVS and removes existing device settings. Use the separate app and LittleFS images for an update to an existing installation.
-
-Put the board in its ROM bootloader using its BOOT and RESET buttons according to the board's instructions. Use the serial port shown by your operating system in place of PORT.
-
-For a fresh installation, use ESP-IDF from the firmware directory:
+Put the board in its ROM bootloader using its BOOT and RESET buttons. From the firmware directory, replace PORT with the board's serial port.
 
     idf.py -p PORT flash
 
-This writes the bootloader, partition table, OTA metadata, app and web filesystem. Existing device settings may remain in NVS. Make sure you have selected the intended board.
-
-For a release containing the individual images, use the matching release files and these offsets:
-
-    0x0000    bootloader.bin
-    0x8000    partition-table.bin
-    0xF000    ota_data_initial.bin
-    0x20000   airkeys.bin
-    0x500000  littlefs.bin
-
-For an existing installation with the same partition table, updating the app and LittleFS images is sufficient. Both images should come from the same release.
-
-## Repository layout
-
-- firmware/ contains the ESP-IDF application, components and partition table.
-- web/ contains the Preact and TypeScript interface and its build configuration.
-- tests/ contains firmware host test sources. Web test sources are alongside the web code.
-
-Generated build directories, device provisioning files and local configuration are excluded from version control.
+For an existing installation with the same partition table, the app and LittleFS images can be updated together. The release archive includes the individual image offsets and SHA256 checksums.
 
 ## Troubleshooting
 
@@ -100,3 +94,13 @@ Generated build directories, device provisioning files and local configuration a
 - If controls do not reach the host, check the native USB OTG connection and whether the host recognizes the HID device.
 - If a game ignores a button, check its generic gamepad mapping.
 - If flashing cannot open the port, close other serial tools and re-enter the board's bootloader.
+
+## Project layout
+
+- firmware/ contains the ESP-IDF application, components and partition table.
+- web/ contains the Preact and TypeScript interface and its build configuration.
+- tests/ contains firmware host test sources. Web test sources are alongside the web code.
+
+## License
+
+AirKeys is released under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
