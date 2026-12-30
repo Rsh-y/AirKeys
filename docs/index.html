@@ -57,11 +57,11 @@
       </div>
     </section>
     <nav class="feature-strip wrap" aria-label="Explore AirKeys controls">
-      <a href="#mode-remote" data-mode-link="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</a>
-      <a href="#mode-gamepad" data-mode-link="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</a>
-      <a href="#mode-presenter" data-mode-link="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</a>
-      <a href="#mode-tv" data-mode-link="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</a>
-      <a href="#mode-pad" data-mode-link="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</a>
+      <a href="#controls" data-mode-link="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</a>
+      <a href="#controls" data-mode-link="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</a>
+      <a href="#controls" data-mode-link="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</a>
+      <a href="#controls" data-mode-link="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</a>
+      <a href="#controls" data-mode-link="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</a>
     </nav>
     <section class="section wrap" id="controls">
       <div class="section-heading">
@@ -71,53 +71,18 @@
       </div>
       <div class="showcase">
         <div class="mode-tabs" role="tablist" aria-label="Control modes">
-          <button type="button" role="tab" id="tab-remote" aria-controls="mode-remote" data-mode="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</button>
-          <button type="button" role="tab" id="tab-gamepad" aria-controls="mode-gamepad" data-mode="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</button>
-          <button type="button" role="tab" id="tab-presenter" aria-controls="mode-presenter" data-mode="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</button>
-          <button type="button" role="tab" id="tab-tv" aria-controls="mode-tv" data-mode="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</button>
-          <button type="button" role="tab" id="tab-pad" aria-controls="mode-pad" data-mode="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</button>
+          <button type="button" role="tab" id="tab-remote" aria-controls="demo-panel" data-mode="remote"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Remote</button>
+          <button type="button" role="tab" id="tab-gamepad" aria-controls="demo-panel" data-mode="gamepad"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Gamepad</button>
+          <button type="button" role="tab" id="tab-presenter" aria-controls="demo-panel" data-mode="presenter"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg>Presenter</button>
+          <button type="button" role="tab" id="tab-tv" aria-controls="demo-panel" data-mode="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</button>
+          <button type="button" role="tab" id="tab-pad" aria-controls="demo-panel" data-mode="pad"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg>Pad</button>
         </div>
-        <article class="showcase-panel" id="mode-remote" role="tabpanel" aria-labelledby="tab-remote" tabindex="0">
-          <div class="showcase-copy">
-            <div class="eyebrow">MODE 01 / 05</div>
-            <h3>Remote</h3>
-            <p>Type with your phone, paste text and control your computer’s pointer and media.</p>
-          </div>
-          <div class="showcase-visual"><img src="screenshots/remote.jpg" alt="Remote interface screenshot" loading="lazy"></div>
-        </article>
-        <article class="showcase-panel" id="mode-gamepad" role="tabpanel" aria-labelledby="tab-gamepad" tabindex="0">
-          <div class="showcase-copy">
-            <div class="eyebrow">MODE 02 / 05</div>
-            <h3>Gamepad</h3>
-            <p>Use sticks, face buttons, bumpers and triggers in a familiar layout. Games need generic HID support.</p>
-          </div>
-          <div class="showcase-visual"><img src="screenshots/gamepad.jpg" alt="Gamepad interface screenshot" loading="lazy"></div>
-        </article>
-        <article class="showcase-panel" id="mode-presenter" role="tabpanel" aria-labelledby="tab-presenter" tabindex="0">
-          <div class="showcase-copy">
-            <div class="eyebrow">MODE 03 / 05</div>
-            <h3>Presenter</h3>
-            <p>Advance slides, track your slide number and keep an eye on the presentation timer.</p>
-          </div>
-          <div class="showcase-visual"><img src="screenshots/presenter.jpg" alt="Presenter interface screenshot" loading="lazy"></div>
-        </article>
-        <article class="showcase-panel" id="mode-tv" role="tabpanel" aria-labelledby="tab-tv" tabindex="0">
-          <div class="showcase-copy">
-            <div class="eyebrow">MODE 04 / 05</div>
-            <h3>TV</h3>
-            <p>Navigate menus and control playback with a compact remote layout.</p>
-          </div>
-          <div class="showcase-visual"><img src="assets/tv-preview.svg" alt="Illustration of TV remote controls" loading="lazy"></div>
-        </article>
-        <article class="showcase-panel" id="mode-pad" role="tabpanel" aria-labelledby="tab-pad" tabindex="0">
-          <div class="showcase-copy">
-            <div class="eyebrow">MODE 05 / 05</div>
-            <h3>Pad</h3>
-            <p>Move the pointer, click, drag and scroll with touch gestures.</p>
-          </div>
-          <div class="showcase-visual"><img src="assets/pad-preview.svg" alt="Illustration of a touchpad surface" loading="lazy"></div>
-        </article>
+        <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="tab-remote">
+          <div class="demo-caption"><span><span class="mini-dot"></span> Interactive preview</span><span class="demo-caption-actions">Demo only · no board connected <a id="open-demo" href="demo/index.html" target="_blank" rel="noopener">Open full demo ↗</a></span></div>
+          <iframe class="demo-window" id="airkeys-demo" title="Interactive AirKeys controller demonstration" src="demo/index.html" loading="lazy"></iframe>
+        </div>
       </div>
+      <p class="demo-help">Try the controls inside the preview. Buttons, typing, the trackpad and slide counter stay in this browser.</p>
     </section>
     <section class="section wrap how-section" id="how-it-works">
       <div class="section-heading">

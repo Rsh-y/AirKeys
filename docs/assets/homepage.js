@@ -1,24 +1,30 @@
 (() => {
   const tabs = [...document.querySelectorAll('.mode-tabs [role="tab"]')];
-  const panels = [...document.querySelectorAll('.showcase-panel')];
-  if (!tabs.length || tabs.length !== panels.length) return;
+  const panel = document.getElementById('demo-panel');
+  const frame = document.getElementById('airkeys-demo');
+  if (!tabs.length || !panel || !frame) return;
+  let current = 'remote';
 
-  function selectMode(mode, focus = false) {
+  function selectMode(mode, focus = false, notify = true) {
     const selected = tabs.find(tab => tab.dataset.mode === mode);
     if (!selected) return false;
+    current = mode;
+    const open = document.getElementById('open-demo');
+    if (open) open.href = 'demo/index.html?mode=' + encodeURIComponent(mode);
     tabs.forEach(tab => {
       const active = tab === selected;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    panels.forEach(panel => { panel.hidden = panel.id !== 'mode-' + mode; });
+    panel.setAttribute('aria-labelledby', selected.id);
+    if (notify) frame.contentWindow?.postMessage({ type: 'airkeys-demo-mode', mode }, location.origin);
     if (focus) selected.focus();
     return true;
   }
 
   function selectFromHash() {
     const match = location.hash.match(/^#mode-(.+)$/);
-    if (match) selectMode(match[1]);
+    if (match && selectMode(match[1])) document.getElementById('controls')?.scrollIntoView();
   }
 
   tabs.forEach((tab, index) => {
@@ -36,6 +42,11 @@
   });
   document.querySelectorAll('[data-mode-link]').forEach(link => {
     link.addEventListener('click', () => selectMode(link.dataset.modeLink));
+  });
+  frame.addEventListener('load', () => selectMode(current));
+  window.addEventListener('message', event => {
+    if (event.source === frame.contentWindow && event.origin === location.origin &&
+        event.data?.type === 'airkeys-demo-selected') selectMode(event.data.mode, false, false);
   });
   selectMode('remote');
   selectFromHash();
