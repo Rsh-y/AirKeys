@@ -121,10 +121,10 @@ install.addEventListener('click', async () => {
   message('Downloading the factory image…');
   let written = false;
   try {
-    const response = await fetch(release.image);
+    const response = await fetch(release.image, { cache: 'no-store' });
     if (!response.ok) throw new Error('Firmware download failed (' + response.status + ')');
     const image = new Uint8Array(await response.arrayBuffer());
-    if (image.byteLength !== release.bytes) throw new Error('Unexpected firmware image size');
+    if (image.byteLength !== release.bytes) throw new Error('Unexpected firmware image size (' + image.byteLength + ')');
     message('Installing firmware. Keep the board connected.');
     appendLog('Installing AirKeys ' + release.id + ' factory image at offset 0x0.');
     await loader.writeFlash({
@@ -143,9 +143,11 @@ install.addEventListener('click', async () => {
     message('Installation complete. Connect to the AirKeys Wi-Fi network to open the control page.');
   } catch (error) {
     appendLog('Installation: ' + error.message);
+    const logDetails = log.closest('details');
+    if (logDetails) logDetails.open = true;
     message(written
       ? 'Firmware was written, but reset failed. Reset the board manually.'
-      : 'Installation failed. Check the log, reconnect the board and try again.');
+      : 'Installation failed (' + error.message + '). Reconnect the board and try again.');
   } finally {
     await closePort();
     busy = false;
