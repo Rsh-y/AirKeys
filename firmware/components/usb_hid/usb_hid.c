@@ -17,6 +17,9 @@ static QueueHandle_t report_queue;
 static portMUX_TYPE mouse_mux = portMUX_INITIALIZER_UNLOCKED;
 static bool pending_mouse_valid;
 static airkeys_mouse_report_t pending_mouse;
+static int32_t smooth_x, smooth_y;
+static int smooth_steps;
+static uint8_t smooth_buttons;
 static volatile bool suspended;
 static volatile bool mounted;
 static volatile bool remote_wakeup_allowed;
@@ -97,24 +100,54 @@ static void flush_pending_mouse(void) {
     (void)tud_hid_n_report(1,0,d,sizeof(d));
   }
 }
+static void flush_smooth_step(void) {
+  int16_t sx = 0, sy = 0;
+  uint8_t btns = 0;
+  bool send = false;
+  portENTER_CRITICAL(&mouse_mux);
+  if (smooth_steps > 0) {
+    sx = (int16_t)(smooth_x / smooth_steps);
+    if (sx == 0 && smooth_x != 0) sx = smooth_x > 0 ? 1 : -1;
+    sy = (int16_t)(smooth_y / smooth_steps);
+    if (sy == 0 && smooth_y != 0) sy = smooth_y > 0 ? 1 : -1;
+    smooth_x -= sx;
+    smooth_y -= sy;
+    smooth_steps--;
+    if (smooth_steps == 0) {
+      sx = clamp_i16((int32_t)sx + smooth_x);
+      sy = clamp_i16((int32_t)sy + smooth_y);
+      smooth_x = 0;
+      smooth_y = 0;
+    }
+    btns = smooth_buttons;
+    send = (sx != 0 || sy != 0);
+  }
+  portEXIT_CRITICAL(&mouse_mux);
+  if (send && !suspended && tud_ready()) {
+    wait_hid_ready(1);
+    uint8_t d[7]={btns,(uint8_t)sx,(uint8_t)(sx>>8),(uint8_t)sy,(uint8_t)(sy>>8),0,0};
+    (void)tud_hid_n_report(1,0,d,sizeof(d));
+  }
+}
 static void hid_worker(void *arg) {
   (void)arg; hid_item_t item;
   for (;;) {
     bool pending;
     portENTER_CRITICAL(&mouse_mux);
-    pending = pending_mouse_valid;
+    pending = pending_mouse_valid || smooth_steps > 0;
     portEXIT_CRITICAL(&mouse_mux);
-    /* CONFIG_FREERTOS_HZ is 100 (10 ms/tick); always block at least 1 tick when idle so lower-priority tasks and the watchdog run. */
-    TickType_t wait_ticks = pending ? 1 : pdMS_TO_TICKS(100);
+    TickType_t wait_ticks = pending ? pdMS_TO_TICKS(2) : pdMS_TO_TICKS(100);
     if (wait_ticks == 0) wait_ticks = 1;
     bool got = xQueueReceive(report_queue,&item,wait_ticks)==pdTRUE;
     if (suspended || !tud_ready()) {
       portENTER_CRITICAL(&mouse_mux);
       pending_mouse_valid = false;
+      smooth_x = 0; smooth_y = 0; smooth_steps = 0;
       portEXIT_CRITICAL(&mouse_mux);
       continue;
     }
     if (!got) {
+      flush_smooth_step();
       flush_pending_mouse();
       continue;
     }
@@ -178,6 +211,29 @@ bool airkeys_usb_hid_init(void) {
 bool airkeys_usb_hid_keyboard(const airkeys_keyboard_report_t *r){return r && submit(AIRKEYS_HID_KEYBOARD,0,r,sizeof(*r));}
 bool airkeys_usb_hid_mouse(const airkeys_mouse_report_t *r){
   if(!r || !report_queue || suspended) return false;
+  if (r->wheel == 0 && r->pan == 0 && (r->x != 0 || r->y != 0) &&
+      r->x >= -200 && r->x <= 200 && r->y >= -200 && r->y <= 200) {
+    portENTER_CRITICAL(&mouse_mux);
+    if (smooth_steps == 0 || smooth_buttons == r->buttons) {
+      smooth_x += r->x;
+      smooth_y += r->y;
+      smooth_buttons = r->buttons;
+      smooth_steps = 8;
+      portEXIT_CRITICAL(&mouse_mux);
+      return true;
+    }
+    portEXIT_CRITICAL(&mouse_mux);
+  }
+  airkeys_mouse_report_t merged_r = *r;
+  portENTER_CRITICAL(&mouse_mux);
+  if (smooth_steps > 0) {
+    merged_r.x = clamp_i16((int32_t)merged_r.x + smooth_x);
+    merged_r.y = clamp_i16((int32_t)merged_r.y + smooth_y);
+    smooth_x = 0; smooth_y = 0; smooth_steps = 0;
+  }
+  smooth_buttons = merged_r.buttons;
+  portEXIT_CRITICAL(&mouse_mux);
+  r = &merged_r;
   bool queued=false;
   bool flush_first=false;
   airkeys_mouse_report_t to_flush={0};
@@ -215,7 +271,7 @@ bool airkeys_usb_hid_mouse(const airkeys_mouse_report_t *r){
 }
 bool airkeys_usb_hid_consumer(uint16_t usage){uint8_t d[2]={(uint8_t)usage,(uint8_t)(usage>>8)};return submit(AIRKEYS_HID_CONSUMER,1,d,sizeof(d));}
 bool airkeys_usb_hid_gamepad(uint8_t player,const airkeys_gamepad_report_t *r){if(player<1||player>2||!r)return false;uint8_t d[14]={(uint8_t)r->buttons,(uint8_t)(r->buttons>>8),(uint8_t)(r->buttons>>16),(uint8_t)r->lx,(uint8_t)(r->lx>>8),(uint8_t)r->ly,(uint8_t)(r->ly>>8),(uint8_t)r->rx,(uint8_t)(r->rx>>8),(uint8_t)r->ry,(uint8_t)(r->ry>>8),r->lt,r->rt,r->hat};return submit(AIRKEYS_HID_GAMEPAD,player,d,sizeof(d));}
-void airkeys_usb_hid_release_all(void){portENTER_CRITICAL(&mouse_mux);pending_mouse_valid=false;portEXIT_CRITICAL(&mouse_mux);if(report_queue)xQueueReset(report_queue);if(suspended)return;airkeys_keyboard_report_t k;airkeys_keyboard_neutral(&k);(void)airkeys_usb_hid_keyboard(&k);airkeys_mouse_report_t m;airkeys_mouse_neutral(&m);(void)airkeys_usb_hid_mouse(&m);uint8_t empty[14]={0};empty[13]=8;(void)submit(AIRKEYS_HID_GAMEPAD,1,empty,sizeof(empty));(void)submit(AIRKEYS_HID_GAMEPAD,2,empty,sizeof(empty));(void)airkeys_usb_hid_consumer(0);}
+void airkeys_usb_hid_release_all(void){portENTER_CRITICAL(&mouse_mux);pending_mouse_valid=false;smooth_x=0;smooth_y=0;smooth_steps=0;smooth_buttons=0;portEXIT_CRITICAL(&mouse_mux);if(report_queue)xQueueReset(report_queue);if(suspended)return;airkeys_keyboard_report_t k;airkeys_keyboard_neutral(&k);(void)airkeys_usb_hid_keyboard(&k);airkeys_mouse_report_t m;airkeys_mouse_neutral(&m);(void)airkeys_usb_hid_mouse(&m);uint8_t empty[14]={0};empty[13]=8;(void)submit(AIRKEYS_HID_GAMEPAD,1,empty,sizeof(empty));(void)submit(AIRKEYS_HID_GAMEPAD,2,empty,sizeof(empty));(void)airkeys_usb_hid_consumer(0);}
 bool airkeys_usb_hid_is_suspended(void){return suspended;}
 bool airkeys_usb_hid_wake_host(void){return suspended && remote_wakeup_allowed && tud_remote_wakeup();}
 uint8_t airkeys_usb_hid_lock_leds(void){return led_state;}
