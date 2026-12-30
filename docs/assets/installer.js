@@ -15,18 +15,36 @@ const doneClose = byId('done-close');
 const copyLog = byId('copy-log');
 const clearLog = byId('clear-log');
 
-const release = {
-  id: '0.1.1',
-  label: 'AirKeys 0.1.1 · XIAO ESP32-S3 · 8 MB',
-  image: 'firmware/airkeys-factory-0.1.1.bin',
-  bytes: 8323072,
-};
+const fallbackReleases = [
+  {
+    id: '0.1.1',
+    label: 'AirKeys 0.1.1 · XIAO ESP32-S3 · 8 MB',
+    image: 'firmware/airkeys-factory-0.1.1.bin',
+    bytes: 8323072,
+  },
+];
 
+let releases = fallbackReleases;
 let transport = null;
 let loader = null;
 let compatible = false;
 let busy = false;
 let lastLoggedPct = -1;
+
+async function loadReleases() {
+  try {
+    const res = await fetch('firmware/releases.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const list = await res.json();
+    if (Array.isArray(list) && list.length > 0) {
+      releases = list;
+    }
+  } catch {}
+}
+
+function selectedRelease() {
+  return releases.find((r) => r.id === profile.value) || null;
+}
 
 function message(value) {
   status.textContent = value;
@@ -49,12 +67,18 @@ const terminal = {
   write(data) { writeTerminal(data, false); },
 };
 
+function updateReleaseInfo() {
+  const rel = selectedRelease();
+  byId('release').textContent = rel ? 'v' + rel.id + ' · Factory image' : '—';
+}
+
 function update() {
+  const rel = selectedRelease();
   connect.disabled = busy || !!transport || !('serial' in navigator) || !window.isSecureContext;
   disconnect.disabled = busy || !transport;
   profile.disabled = busy || !compatible;
   confirmBoard.disabled = busy || !compatible;
-  install.disabled = busy || !compatible || !confirmBoard.checked || profile.value !== release.id;
+  install.disabled = busy || !compatible || !confirmBoard.checked || !rel;
   termDot?.classList.toggle('live', !!transport || busy);
 }
 
@@ -95,6 +119,7 @@ connect.addEventListener('click', async () => {
   message('Choose the board’s serial port.');
   appendLog('Requesting Web Serial port...');
   try {
+    await loadReleases();
     const port = await navigator.serial.requestPort();
     transport = new Transport(port, true);
     loader = new ESPLoader({ transport, baudrate: 115200, terminal, debugLogging: false });
@@ -107,8 +132,8 @@ connect.addEventListener('click', async () => {
     appendLog('Detected ' + chip + ' · flash ' + (flashSize || 'unknown'));
     compatible = chip === 'ESP32-S3' && flashSize === '8MB';
     if (compatible) {
-      profile.replaceChildren(new Option(release.label, release.id));
-      byId('release').textContent = 'v' + release.id + ' · Factory image';
+      profile.replaceChildren(...releases.map((r, i) => new Option(i === 0 ? r.label + ' (Latest)' : r.label, r.id)));
+      updateReleaseInfo();
       message('Device detected. Confirm your board model to install.');
     } else {
       message('Unsupported chip or flash size. AirKeys requires a XIAO ESP32-S3 with 8 MB flash.');
@@ -134,7 +159,10 @@ disconnect.addEventListener('click', async () => {
 });
 
 confirmBoard.addEventListener('change', update);
-profile.addEventListener('change', update);
+profile.addEventListener('change', () => {
+  updateReleaseInfo();
+  update();
+});
 doneClose?.addEventListener('click', hideDoneModal);
 doneModal?.addEventListener('click', (e) => { if (e.target === doneModal) hideDoneModal(); });
 clearLog?.addEventListener('click', () => { terminal.clean(); });
@@ -147,23 +175,24 @@ copyLog?.addEventListener('click', async () => {
 });
 
 install.addEventListener('click', async () => {
-  if (install.disabled || !loader) return;
+  const rel = selectedRelease();
+  if (install.disabled || !loader || !rel) return;
   busy = true;
   lastLoggedPct = -1;
   update();
   setProgress(0);
-  message('Downloading the factory image…');
-  appendLog('Downloading ' + release.image + '...');
+  message('Downloading AirKeys v' + rel.id + '…');
+  appendLog('Downloading ' + rel.image + '...');
   let written = false;
   try {
-    const response = await fetch(release.image, { cache: 'no-store' });
+    const response = await fetch(rel.image, { cache: 'no-store' });
     if (!response.ok) throw new Error('Firmware download failed (' + response.status + ')');
     const image = new Uint8Array(await response.arrayBuffer());
-    if (image.byteLength !== release.bytes) {
+    if (rel.bytes && image.byteLength !== rel.bytes) {
       throw new Error('Unexpected firmware image size (' + image.byteLength + ' bytes)');
     }
     appendLog('Downloaded ' + image.byteLength + ' bytes. Erasing & writing flash at 0x0...');
-    message('Installing firmware. Keep the board connected.');
+    message('Installing AirKeys v' + rel.id + '. Keep the board connected.');
     await loader.writeFlash({
       fileArray: [{ data: image, address: 0 }],
       flashMode: 'keep',
@@ -220,4 +249,5 @@ navigator.serial?.addEventListener('disconnect', async () => {
   update();
 });
 
+void loadReleases();
 update();
