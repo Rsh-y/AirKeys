@@ -153,13 +153,9 @@ function TrackpadSurface({
     }
   };
 
-  const flushNow = (force = false) => {
+  const flushNow = (_force = false) => {
     rafId.current = null;
     const now = performance.now();
-    if (!force && now - lastFlushMs.current < 15) {
-      rafId.current = window.requestAnimationFrame(() => flushNow(false));
-      return;
-    }
     let dx = 0;
     let dy = 0;
     let wheel = 0;
