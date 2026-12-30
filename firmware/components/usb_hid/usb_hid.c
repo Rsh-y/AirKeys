@@ -213,13 +213,30 @@ bool airkeys_usb_hid_mouse(const airkeys_mouse_report_t *r){
   if(!r || !report_queue || suspended) return false;
   if (r->wheel == 0 && r->pan == 0 && (r->x != 0 || r->y != 0) &&
       r->x >= -200 && r->x <= 200 && r->y >= -200 && r->y <= 200) {
+    bool send_first = false;
+    airkeys_mouse_report_t first = { .buttons = r->buttons };
     portENTER_CRITICAL(&mouse_mux);
     if (smooth_steps == 0 || smooth_buttons == r->buttons) {
+      bool was_idle = (smooth_steps == 0);
       smooth_x += r->x;
       smooth_y += r->y;
       smooth_buttons = r->buttons;
-      smooth_steps = 8;
+      smooth_steps = 4;
+      if (was_idle) {
+        int16_t sx = (int16_t)(smooth_x / smooth_steps);
+        if (sx == 0 && smooth_x != 0) sx = smooth_x > 0 ? 1 : -1;
+        int16_t sy = (int16_t)(smooth_y / smooth_steps);
+        if (sy == 0 && smooth_y != 0) sy = smooth_y > 0 ? 1 : -1;
+        smooth_x -= sx;
+        smooth_y -= sy;
+        smooth_steps--;
+        first.x = sx;
+        first.y = sy;
+        send_first = true;
+      }
       portEXIT_CRITICAL(&mouse_mux);
+      /* Wake hid_worker immediately via report_queue when transitioning from idle */
+      if (send_first) (void)enqueue_mouse_bytes(&first);
       return true;
     }
     portEXIT_CRITICAL(&mouse_mux);
