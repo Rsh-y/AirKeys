@@ -61,6 +61,7 @@ static esp_err_t password_status(httpd_req_t *req)
 {
     nvs_handle_t nvs;
     esp_err_t err = nvs_open("airkeys", NVS_READONLY, &nvs);
+    if (err == ESP_ERR_NVS_NOT_FOUND) return send_json(req, "{\"passwordChanged\":false}");
     if (err != ESP_OK) return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Unavailable");
     uint8_t changed = 0;
     err = nvs_get_u8(nvs, "pw_changed", &changed);

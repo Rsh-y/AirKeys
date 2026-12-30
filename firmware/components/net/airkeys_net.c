@@ -114,6 +114,37 @@ static esp_err_t migrate_default_ssid(char ssid[33])
     return err;
 }
 
+static esp_err_t seed_default_credentials(char ssid[33], char password[64], uint8_t *pw_changed)
+{
+    nvs_handle_t nvs;
+    esp_err_t err = nvs_open("airkeys", NVS_READWRITE, &nvs);
+    if (err != ESP_OK) return err;
+
+    if (read_credential(nvs, "ssid", ssid, 33) != ESP_OK) {
+        memcpy(ssid, "AirKeys", sizeof("AirKeys"));
+        err = nvs_set_str(nvs, "ssid", ssid);
+    }
+    if (err == ESP_OK && read_credential(nvs, "wifi_password", password, 64) != ESP_OK) {
+        memcpy(password, "airkeys123", sizeof("airkeys123"));
+        err = nvs_set_str(nvs, "wifi_password", password);
+        if (err == ESP_OK) {
+            *pw_changed = 0;
+            err = nvs_set_u8(nvs, "pw_changed", 0);
+        }
+    } else if (err == ESP_OK) {
+        esp_err_t flag_err = nvs_get_u8(nvs, "pw_changed", pw_changed);
+        if (flag_err == ESP_ERR_NVS_NOT_FOUND) {
+            *pw_changed = 0;
+            err = nvs_set_u8(nvs, "pw_changed", 0);
+        } else if (flag_err != ESP_OK) {
+            err = flag_err;
+        }
+    }
+    if (err == ESP_OK) err = nvs_commit(nvs);
+    nvs_close(nvs);
+    return err;
+}
+
 esp_err_t airkeys_net_start(void)
 {
     char ssid[33] = {0};
@@ -121,15 +152,20 @@ esp_err_t airkeys_net_start(void)
     uint8_t pw_changed = 0;
     nvs_handle_t nvs;
     esp_err_t err = nvs_open("airkeys", NVS_READONLY, &nvs);
-    if (err != ESP_OK) return err;
-    err = read_credential(nvs, "ssid", ssid, sizeof(ssid));
-    if (err == ESP_OK) err = read_credential(nvs, "wifi_password", password, sizeof(password));
     if (err == ESP_OK) {
-        esp_err_t flag_err = nvs_get_u8(nvs, "pw_changed", &pw_changed);
-        if (flag_err == ESP_ERR_NVS_NOT_FOUND) pw_changed = 0;
-        else if (flag_err != ESP_OK) err = flag_err;
+        err = read_credential(nvs, "ssid", ssid, sizeof(ssid));
+        if (err == ESP_OK) err = read_credential(nvs, "wifi_password", password, sizeof(password));
+        if (err == ESP_OK) {
+            esp_err_t flag_err = nvs_get_u8(nvs, "pw_changed", &pw_changed);
+            if (flag_err == ESP_ERR_NVS_NOT_FOUND) pw_changed = 0;
+            else if (flag_err != ESP_OK) err = flag_err;
+        }
+        nvs_close(nvs);
     }
-    nvs_close(nvs);
+    if (err == ESP_ERR_NVS_NOT_FOUND) {
+        ESP_LOGW(TAG, "Wi-Fi credentials missing in NVS; seeding defaults for fresh install");
+        err = seed_default_credentials(ssid, password, &pw_changed);
+    }
     if (err != ESP_OK) return err;
     err = migrate_default_ssid(ssid);
     if (err != ESP_OK) return err;
