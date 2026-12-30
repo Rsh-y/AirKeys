@@ -1,0 +1,7 @@
+#pragma once
+
+#include "esp_err.h"
+#include "esp_http_server.h"
+
+esp_err_t airkeys_wifi_settings_api_register(httpd_handle_t server);
+esp_err_t airkeys_wifi_recovery_start(void);

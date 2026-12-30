@@ -1,0 +1,8 @@
+menu "AirKeys diagnostics"
+config AIRKEYS_DIAGNOSTIC_NO_HID
+    bool "Diagnostic build: skip USB HID initialization"
+    default n
+    help
+        Temporarily skip TinyUSB HID so USB Serial/JTAG logs remain available
+        while diagnosing USB or power-related resets. Keep disabled in releases.
+endmenu

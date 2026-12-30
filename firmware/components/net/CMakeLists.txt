@@ -1,0 +1,1 @@
+idf_component_register(SRCS "airkeys_net.c" "captive_dns.c" "web_server.c" "pairing_api.c" "wifi_settings_api.c" "websocket_control.c" "thermal_monitor.c" "vault.c" INCLUDE_DIRS "." REQUIRES driver esp_driver_tsens esp_hw_support esp_timer esp_wifi esp_netif nvs_flash esp_http_server joltwallet__littlefs auth mbedtls net_input macro_engine usb_hid espressif__mdns freertos lwip)

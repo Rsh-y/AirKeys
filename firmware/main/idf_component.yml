@@ -1,0 +1,4 @@
+dependencies:
+  espressif/esp_tinyusb: "3.0.0"
+  joltwallet/littlefs: "1.23.1"
+  idf: ">=5.5,<5.6"

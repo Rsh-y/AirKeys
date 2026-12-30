@@ -1,0 +1,2 @@
+.game-controller{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}.game-center .small-stick{margin-top:0}.small-stick .stick-readout{display:none}.game-center>.control-caption{white-space:nowrap}.stick:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.stick-readout{white-space:nowrap}
+@media(max-width:600px){.game-controller{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}}

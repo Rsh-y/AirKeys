@@ -1,0 +1,20 @@
+menu "AirKeys hardware"
+config AIRKEYS_LED_GPIO
+    int "Status LED GPIO"
+    default 21
+config AIRKEYS_BOOT_BUTTON_GPIO
+    int "XIAO ESP32-S3 BOOT button GPIO"
+    default 0
+config AIRKEYS_ARM_BUTTON_GPIO
+    int "Optional external safety button GPIO (-1 disables)"
+    default -1
+config AIRKEYS_RECOVERY_BUTTON_GPIO
+    int "Optional external recovery button GPIO (-1 disables)"
+    default -1
+config AIRKEYS_DIAGNOSTIC_NO_HID
+    bool "Diagnostic build: skip USB HID initialization"
+    default n
+    help
+        Temporarily skip TinyUSB HID so USB Serial/JTAG logs remain available
+        while diagnosing USB or power-related resets. Keep disabled in releases.
+endmenu
