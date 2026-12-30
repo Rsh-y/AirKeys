@@ -15,6 +15,16 @@ AirKeys turns an ESP32-S3 board into a browser controlled USB input device. A ph
 
 The menu groups controls, modes and tools. Settings remains available at the bottom of the menu.
 
+## Screenshots
+
+The screenshots show the web interface in a local preview. The connection indicator reflects the offline preview.
+
+| Remote | Navigation |
+| --- | --- |
+| <img src="docs/screenshots/remote.jpg" alt="AirKeys Remote controls" width="340"> | <img src="docs/screenshots/menu.jpg" alt="AirKeys grouped navigation menu" width="340"> |
+| **Presenter** | **Gamepad** |
+| <img src="docs/screenshots/presenter.jpg" alt="AirKeys Presenter counter and controls" width="340"> | <img src="docs/screenshots/gamepad.jpg" alt="AirKeys gamepad controls" width="340"> |
+
 ## Hardware and compatibility
 
 - Target board: Seeed Studio XIAO ESP32-S3 with 8 MB flash. The supplied partition layout requires 8 MB.
