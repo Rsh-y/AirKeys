@@ -16,6 +16,7 @@
       <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="34" height="34">AirKeys</a>
       <nav aria-label="Main navigation">
         <a href="#controls">Controls</a>
+        <a href="#faq">FAQ</a>
         <a href="install.html">Installer</a>
         <a href="https://github.com/Rsh-y/AirKeys">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -59,6 +60,23 @@
           <img src="screenshots/presenter.jpg" alt="AirKeys Presenter interface" loading="lazy">
           <div class="card-copy"><h3>Presenter &amp; TV</h3><p>Advance slides with a counter and timer, or navigate menus and playback controls.</p></div>
         </article>
+      </div>
+    </section>
+    <section class="section wrap" id="faq">
+      <div class="section-heading">
+        <div class="eyebrow">TROUBLESHOOTING &amp; RECOVERY</div>
+        <h2>Frequently asked questions.</h2>
+        <p>Quick answers for resetting your Wi‑Fi credentials or restoring AirKeys to a fresh install.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What if I forget the Wi‑Fi password to my AirKeys device?</summary>
+          <p>While AirKeys is powered on and running, press and release the <strong>BOOT</strong> button on the ESP32-S3 <strong>5 times within 5 seconds</strong>. This resets both the Wi‑Fi network name (SSID) and password back to <code>AirKeys</code> and <code>airkeys123</code> without erasing your other data.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I want to completely factory reset my AirKeys device?</summary>
+          <p>You can either use the <strong>Factory reset everything</strong> option in the <strong>Settings</strong> tab of the AirKeys web interface (while holding <code>BOOT</code>), or <strong>press and hold the <code>BOOT</code> button continuously for about 20 seconds</strong> while AirKeys is running until the board reboots. This wipes all Vault entries, macros, pairings, and Wi‑Fi settings back to a clean fresh-install state.</p>
+        </details>
       </div>
     </section>
     <section class="section wrap" id="install">

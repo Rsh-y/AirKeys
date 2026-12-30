@@ -1005,6 +1005,7 @@ function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fsSupported, setFsSupported] = useState(false);
   const [wifiPasswordChanged, setWifiPasswordChanged] = useState<boolean | null>(localPreview ? true : null);
+  const [wifiSsid, setWifiSsid] = useState('AirKeys');
   const [wifiPassword, setWifiPassword] = useState('');
   const [wifiPasswordConfirm, setWifiPasswordConfirm] = useState('');
   const [wifiPasswordMessage, setWifiPasswordMessage] = useState('');
@@ -1308,6 +1309,8 @@ function App() {
   const changeWifiPassword = async (event: Event) => {
     event.preventDefault();
     setWifiPasswordMessage('');
+    const cleanSsid = wifiSsid.replaceAll('\n', '').trim();
+    if (cleanSsid.length < 1 || cleanSsid.length > 32) { setWifiPasswordMessage('Network name (SSID) must be 1–32 characters.'); return; }
     if (wifiPassword.length < 8 || wifiPassword.length > 63) { setWifiPasswordMessage('Use 8–63 characters.'); return; }
     if (wifiPassword !== wifiPasswordConfirm) { setWifiPasswordMessage('The passwords do not match.'); return; }
     setWifiPasswordSaving(true);
@@ -1315,16 +1318,16 @@ function App() {
       const response = await fetch('/api/wifi/password', {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-AirKeys-Request': 'wifi-pass-v1' },
-        body: wifiPassword,
+        body: `ssid=${cleanSsid}\npassword=${wifiPassword}`,
       });
       if (!response.ok) {
-        if (response.status === 403) throw new Error('Hold BOOT on the ESP32 while pressing Save password.');
-        throw new Error('AirKeys could not save the new password. Try again.');
+        if (response.status === 403) throw new Error('Hold BOOT on the ESP32 while pressing Save.');
+        throw new Error('AirKeys could not save the Wi‑Fi settings. Try again.');
       }
       setWifiPasswordChanged(true);
       setWifiPassword('');
       setWifiPasswordConfirm('');
-      setWifiPasswordMessage('Saved. AirKeys is restarting Wi‑Fi; reconnect using your new password.');
+      setWifiPasswordMessage(`Saved. AirKeys is restarting Wi‑Fi; reconnect to "${cleanSsid}" using your new password.`);
     } catch (error) {
       setWifiPasswordMessage(error instanceof Error ? error.message : 'Could not change the Wi‑Fi password.');
     } finally {
@@ -1761,10 +1764,11 @@ function App() {
     <section class={needsScroll ? 'workspace scrollable' : 'workspace'}>
       {settingsOpen && <div class="settings-view">
         {showSetupFlow && <section class="settings-card setup-card" aria-live="polite">
-          <div class="setup-heading"><div><small>WELCOME TO AIRKEYS</small><h2>Set your Wi‑Fi password</h2></div><span class="setup-count">SETUP</span></div>
+          <div class="setup-heading"><div><small>WELCOME TO AIRKEYS</small><h2>Set up your Wi‑Fi network</h2></div><span class="setup-count">SETUP</span></div>
           <div class="setup-notice"><span class="setup-notice-icon">i</span><p><strong>Stay connected to AirKeys.</strong> If Android shows “Sign in to AirKeys,” tap the ⋮ menu → “Use this network as is,” then open <code>10.0.0.1</code> (or <code>airkeys.local</code>) in Chrome and tap the Fullscreen button.</p></div>
-          <p>Choose a Wi‑Fi password (8–63 characters). After saving, reconnect to <strong>AirKeys</strong> with that password.</p>
+          <p>Keep the default network name (<code>AirKeys</code>) or customize it, and choose a Wi‑Fi password (8–63 characters).</p>
           <form onSubmit={changeWifiPassword} class="setup-form">
+            <label>Wi‑Fi network name (SSID)<input type="text" value={wifiSsid} onInput={event => setWifiSsid((event.currentTarget as HTMLInputElement).value)} minLength={1} maxLength={32} placeholder="AirKeys" required /></label>
             <label>New Wi‑Fi password<div class="setup-password"><input type={showWifiPassword ? 'text' : 'password'} value={wifiPassword} onInput={event => setWifiPassword((event.currentTarget as HTMLInputElement).value)} minLength={8} maxLength={63} autoComplete="new-password" placeholder="At least 8 characters" required /><button type="button" class="text-button" onClick={() => setShowWifiPassword(!showWifiPassword)}>{showWifiPassword ? 'Hide' : 'Show'}</button></div></label>
             <label>Confirm password<input type={showWifiPassword ? 'text' : 'password'} value={wifiPasswordConfirm} onInput={event => setWifiPasswordConfirm((event.currentTarget as HTMLInputElement).value)} minLength={8} maxLength={63} autoComplete="new-password" required /></label>
             <button class="primary" type="submit" disabled={wifiPasswordSaving}>{wifiPasswordSaving ? 'Saving…' : 'Save and secure AirKeys'}</button>
@@ -1816,10 +1820,10 @@ function App() {
             <button type="button" class={haptics ? 'pill-toggle active' : 'pill-toggle'} onClick={() => setHaptics(!haptics)}>Haptics</button>
           </div>
         </div>
-        {!localPreview && <div class="settings-card recovery-card"><small>RECOVERY</small><h2>Forgot the Wi‑Fi password?</h2><p>Press and release BOOT five times within five seconds while AirKeys is running to reset it to <code>airkeys123</code>.</p></div>}
+        {!localPreview && <div class="settings-card recovery-card"><small>HARDWARE RECOVERY</small><h2>Board button shortcuts</h2><p><strong>Reset Wi‑Fi only:</strong> Press and release <strong>BOOT</strong> 5 times within 5 seconds while AirKeys is running to reset the SSID and password back to <code>AirKeys</code> / <code>airkeys123</code>.</p><p><strong>Full factory reset:</strong> Press and hold <strong>BOOT</strong> continuously for ~20 seconds to wipe all Vault entries, macros, pairings, and Wi‑Fi settings and reboot to a fresh state.</p></div>}
         <div class="settings-card"><small>DISPLAY</small><h2>Appearance</h2><div class="segmented"><button class={theme==='dark'?'selected':''} onClick={() => setTheme('dark')}>Dark</button><button class={theme==='light'?'selected':''} onClick={() => setTheme('light')}>Light</button></div></div>
         <div class="settings-card danger-card"><small>DANGER ZONE</small><h2>Factory reset</h2>
-          <p>Wipes Wi‑Fi credentials back to SSID <code>AirKeys</code> and password <code>airkeys123</code>, deletes saved on-device macros and pairing records, clears browser preferences, and reboots the ESP32.</p>
+          <p>Wipes Wi‑Fi credentials back to SSID <code>AirKeys</code> and password <code>airkeys123</code>, deletes your Vault, saved on-device macros and pairing records, clears browser preferences, and reboots the ESP32. You can also trigger this from the board by holding <strong>BOOT</strong> continuously for ~20 seconds.</p>
           {!resetArmed ? <div class="toggle-row">
             <button type="button" class="danger-btn" onClick={() => { setResetMessage(''); setResetArmed(true); }}>Factory reset everything</button>
             <button type="button" class="key" onClick={() => { clearBrowserPrefs(); setResetMessage('Browser preferences reset to defaults.'); }}>Reset UI only</button>
