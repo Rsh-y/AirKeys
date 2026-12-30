@@ -10,9 +10,9 @@ const progress = byId('flash-progress');
 const status = byId('status');
 const log = byId('log');
 const release = {
-  id: '0.1.0',
-  label: 'AirKeys 0.1.0 · XIAO ESP32-S3 · 8 MB',
-  image: 'firmware/airkeys-factory-0.1.0.bin',
+  id: '0.1.1',
+  label: 'AirKeys 0.1.1 · XIAO ESP32-S3 · 8 MB',
+  image: 'firmware/airkeys-factory-0.1.1.bin',
   bytes: 8323072,
 };
 
