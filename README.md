@@ -56,8 +56,8 @@ The gamepad uses generic USB HID. Games may need manual button mapping, and XInp
 
 ## Getting started
 
-1. Open the [AirKeys web installer](https://rsh-y.github.io/AirKeys/) in desktop Chrome or Edge, or download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
-2. Flash the board using the web installer or the instructions in the archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
+1. Open the [AirKeys web installer](https://rsh-y.github.io/AirKeys/#install) in desktop Chrome or Edge, or download the [latest release](https://github.com/Rsh-y/AirKeys/releases/latest) and extract the archive.
+2. In the web installer, connect via Web Serial, select the firmware profile and confirm the board before installing. The page shows progress and an expandable installation log. Alternatively, follow the instructions in the release archive. The combined factory image overwrites NVS and removes existing settings. Use the separate app and LittleFS images to update an existing AirKeys installation with the same partition table.
 3. Connect to the AirKeys Wi-Fi network and open the setup page. If the captive page does not open, try http://10.0.0.1.
 4. Complete the setup prompts and pair the browser with the board.
 5. Connect the native USB OTG interface to the host and choose a control from the menu.
