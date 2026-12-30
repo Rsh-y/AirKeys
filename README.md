@@ -2,7 +2,11 @@
 
 **Release compatibility:** The prebuilt images are exclusively for the Seeed Studio XIAO ESP32-S3 with 8 MB flash. Do not flash them to other ESP32 boards.
 
-AirKeys turns an ESP32-S3 board into a browser controlled USB input device. A phone or computer connects to the board's Wi-Fi and opens its web interface. The board sends keyboard, mouse, media and gamepad input to the USB host.
+**Put your favorite controls in your pocket.** AirKeys turns your phone into a versatile remote for your computer. Type with your phone keyboard, move the pointer with a touchpad, control media, or pick up a familiar gamepad layout all from one web interface.
+
+Present slides from across the room with a timer and slide counter, navigate a TV interface, or save repeatable actions as macros. Connect to AirKeys over Wi-Fi, open the page in your browser, and get straight to the controls.
+
+AirKeys runs on a Seeed Studio XIAO ESP32-S3 and sends input over USB. The computer you control needs no companion app.
 
 ## Controls
 
