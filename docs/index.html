@@ -7,7 +7,6 @@
   <meta name="description" content="AirKeys turns your phone into a keyboard, touchpad, presenter and gamepad for your computer.">
   <link rel="icon" href="assets/airkeys.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
-  <script type="module" src="assets/installer.js"></script>
   <title>AirKeys — Your pocket control deck</title>
 </head>
 <body>
@@ -17,7 +16,7 @@
       <a class="brand" href="#top"><img src="assets/airkeys.svg" alt="" width="34" height="34">AirKeys</a>
       <nav aria-label="Main navigation">
         <a href="#controls">Controls</a>
-        <a href="#install">Install</a>
+        <a href="install.html">Installer</a>
         <a href="https://github.com/Rsh-y/AirKeys">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -25,11 +24,11 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span> AIRKEYS · v0.1.0</div>
+        <div class="eyebrow"><span class="dot"></span> AIRKEYS · v0.1.1</div>
         <h1>Your phone.<br><span>Your control deck.</span></h1>
         <p class="lead">Type, point, present and play from one browser interface. AirKeys turns a small ESP32-S3 board into a USB input device for your computer.</p>
         <div class="actions">
-          <a class="primary" href="#install">Install AirKeys <span aria-hidden="true">↓</span></a>
+          <a class="primary" href="install.html">Install AirKeys <span aria-hidden="true">→</span></a>
           <a class="secondary" href="#controls">Explore controls</a>
         </div>
         <p class="hero-note"><span class="mini-dot"></span> For XIAO ESP32-S3 · 8 MB flash</p>
@@ -63,52 +62,16 @@
       </div>
     </section>
     <section class="section wrap" id="install">
-      <div class="install-panel">
-        <div class="eyebrow"><span class="dot"></span> BROWSER INSTALLER</div>
-        <h2>Flash AirKeys</h2>
-        <p>Install the factory firmware over USB, directly from your desktop browser.</p>
-        <div class="installer-flow">
-          <section class="installer-step" aria-labelledby="before-title">
-            <h3 id="before-title">Before connecting</h3>
-            <ol>
-              <li>Open this page in desktop Chrome or Edge over HTTPS.</li>
-              <li>Connect your XIAO ESP32-S3 using a USB data cable.</li>
-              <li>If connection fails, hold BOOT, tap RESET, then release BOOT and try again.</li>
-            </ol>
-            <p class="subtle">Factory installation replaces existing firmware and settings.</p>
-          </section>
-          <section class="installer-step" aria-labelledby="connect-title">
-            <h3 id="connect-title"><span class="step-number">01</span> Connect your device</h3>
-            <p>Select the board’s serial port to identify its chip.</p>
-            <div class="actions compact">
-              <button class="primary" id="connect" disabled>Connect via Web Serial</button>
-              <button class="secondary" id="disconnect" disabled>Disconnect</button>
-            </div>
-            <dl class="device-info"><dt>Device</dt><dd id="device">Not connected</dd></dl>
-          </section>
-          <section class="installer-step" aria-labelledby="firmware-title">
-            <h3 id="firmware-title"><span class="step-number">02</span> Choose firmware and install</h3>
-            <label class="field-label" for="firmware">AirKeys firmware profile</label>
-            <select id="firmware" disabled>
-              <option value="">Connect a device first</option>
-            </select>
-            <dl class="device-info"><dt>Release</dt><dd id="release">—</dd></dl>
-            <label class="confirm"><input id="board-confirm" type="checkbox" disabled> <span>My board is a Seeed Studio XIAO ESP32-S3 with 8 MB flash. I understand this factory install replaces existing settings.</span></label>
-            <p class="subtle">Chip detection cannot confirm the board model. Other ESP32 boards are unsupported.</p>
-            <div class="actions compact"><button class="primary" id="install-button" disabled>Install AirKeys</button>
-              <a class="secondary" href="https://github.com/Rsh-y/AirKeys/releases/latest">Download release ↗</a></div>
-            <div class="progress-row"><progress id="flash-progress" max="100" value="0" aria-label="Installation progress"></progress><span id="percent">0%</span></div>
-            <p id="status" class="subtle" role="status" aria-live="polite">Connect your device to begin.</p>
-          </section>
-          <section class="installer-step" aria-labelledby="open-title">
-            <h3 id="open-title"><span class="step-number">03</span> Open AirKeys</h3>
-            <p>After installation, connect to the AirKeys Wi-Fi network and open its control page.</p>
-            <a class="secondary open-link" href="http://10.0.0.1" target="_blank" rel="noopener">Open control page ↗</a>
-          </section>
-          <details class="installer-details"><summary>Installation log</summary><pre id="log" aria-label="Installation log">Installer ready.</pre></details>
-          <details class="installer-details"><summary>Open-source licenses</summary><p>Browser flashing uses <a href="https://github.com/espressif/esptool-js">Espressif esptool-js</a> under the <a href="vendor/esptool-js-LICENSE.txt">Apache 2.0 license</a>. Bundled notices include <a href="vendor/pako-LICENSE.txt">pako</a>, <a href="vendor/atob-lite-LICENSE.txt">atob-lite</a> and <a href="vendor/esp-flasher-stub-LICENSE-MIT.txt">esp-flasher-stub</a>.</p></details>
+      <div class="install-panel home-cta">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> BROWSER INSTALLER</div>
+          <h2>Flash AirKeys in your browser</h2>
+          <p>Install the factory firmware over USB from desktop Chrome or Edge, with live flashing logs and step-by-step setup.</p>
         </div>
-        <noscript><p>JavaScript is required for browser installation. Download the release to install manually.</p></noscript>
+        <div class="actions">
+          <a class="primary" href="install.html">Open Browser Installer <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="https://github.com/Rsh-y/AirKeys/releases/latest">Download release ↗</a>
+        </div>
       </div>
     </section>
   </main>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171816">
+  <meta name="description" content="Flash AirKeys factory firmware to your Seeed Studio XIAO ESP32-S3 directly from Chrome or Edge.">
+  <link rel="icon" href="assets/airkeys.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/installer.js"></script>
+  <title>Install AirKeys — Browser Firmware Flasher</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><img src="assets/airkeys.svg" alt="" width="34" height="34">AirKeys</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="install.html" aria-current="page">Installer</a>
+        <a href="https://github.com/Rsh-y/AirKeys">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap installer-page">
+    <div class="installer-hero">
+      <div class="eyebrow"><span class="dot"></span> BROWSER INSTALLER · v0.1.1</div>
+      <h1>Flash AirKeys</h1>
+      <p class="lead">Install the factory firmware onto your Seeed Studio XIAO ESP32-S3 (8 MB flash) over USB directly from desktop Chrome or Edge.</p>
+    </div>
+
+    <div class="amber-banner" role="alert">
+      <div class="amber-badge" aria-hidden="true">!</div>
+      <div>
+        <strong>Enter Bootloader Mode Before Connecting</strong>
+        <p>Press and hold the <strong>BOOT</strong> button on your ESP32-S3 first, then <strong>while holding BOOT</strong>, press and release the <strong>RESET</strong> button, and finally release <strong>BOOT</strong>. Only then click <em>Connect via Web Serial</em>.</p>
+      </div>
+    </div>
+
+    <div class="installer-grid">
+      <div class="installer-col">
+        <section class="installer-step" aria-labelledby="connect-title">
+          <h2 class="step-heading" id="connect-title"><span class="step-number">01</span> Connect your device</h2>
+          <p>Use a USB data cable in desktop Chrome or Edge over HTTPS, then select the board’s serial port.</p>
+          <div class="actions compact">
+            <button class="primary" id="connect" disabled>Connect via Web Serial</button>
+            <button class="secondary" id="disconnect" disabled>Disconnect</button>
+          </div>
+          <dl class="device-info"><dt>Device</dt><dd id="device">Not connected</dd></dl>
+        </section>
+
+        <section class="installer-step" aria-labelledby="firmware-title">
+          <h2 class="step-heading" id="firmware-title"><span class="step-number">02</span> Choose firmware and install</h2>
+          <label class="field-label" for="firmware">AirKeys firmware profile</label>
+          <select id="firmware" disabled>
+            <option value="">Connect a compatible device first</option>
+          </select>
+          <dl class="device-info"><dt>Release</dt><dd id="release">—</dd></dl>
+          <label class="confirm"><input id="board-confirm" type="checkbox" disabled> <span>My board is a Seeed Studio XIAO ESP32-S3 with 8 MB flash. I understand this factory install replaces existing firmware and settings.</span></label>
+          <p class="subtle">Chip detection cannot confirm the board model. Other ESP32 boards are unsupported.</p>
+          <div class="actions compact">
+            <button class="primary" id="install-button" disabled>Install AirKeys</button>
+            <a class="secondary" href="https://github.com/Rsh-y/AirKeys/releases/latest">Download release ↗</a>
+          </div>
+          <div class="progress-row">
+            <progress id="flash-progress" max="100" value="0" aria-label="Installation progress"></progress>
+            <span id="percent">0%</span>
+          </div>
+          <p id="status" class="status-line" role="status" aria-live="polite">Enter bootloader mode, then connect your device.</p>
+        </section>
+
+        <details class="installer-details">
+          <summary>Open-source licenses</summary>
+          <p>Browser flashing uses <a href="https://github.com/espressif/esptool-js">Espressif esptool-js</a> under the <a href="vendor/esptool-js-LICENSE.txt">Apache 2.0 license</a>. Bundled notices include <a href="vendor/pako-LICENSE.txt">pako</a>, <a href="vendor/atob-lite-LICENSE.txt">atob-lite</a> and <a href="vendor/esp-flasher-stub-LICENSE-MIT.txt">esp-flasher-stub</a>.</p>
+        </details>
+      </div>
+
+      <aside class="terminal-card" aria-label="Real-time flashing terminal">
+        <div class="terminal-bar">
+          <div class="terminal-title"><span class="term-dot" id="term-dot"></span><span>REAL-TIME FLASH TERMINAL</span></div>
+          <div class="terminal-actions">
+            <button type="button" class="term-btn" id="copy-log">Copy</button>
+            <button type="button" class="term-btn" id="clear-log">Clear</button>
+          </div>
+        </div>
+        <pre id="log" aria-live="polite">Waiting for Web Serial connection...
+</pre>
+      </aside>
+    </div>
+
+    <noscript><p class="amber-banner">JavaScript is required for browser installation. Download the release from GitHub to flash manually.</p></noscript>
+  </main>
+
+  <div class="modal-backdrop" id="done-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="done-title">
+      <div class="modal-badge">✓</div>
+      <h2 id="done-title">Installation Complete</h2>
+      <p class="modal-lead">AirKeys has been flashed to your ESP32-S3. Complete these steps to start using it:</p>
+      <ol class="modal-steps">
+        <li><strong>Manually press the <code>RESET</code> button</strong> on your ESP32-S3 board (or unplug and replug the USB cable).</li>
+        <li>Connect your phone or computer to the <strong><code>AirKeys</code></strong> Wi-Fi network using password <strong><code>airkeys123</code></strong>.</li>
+        <li>Open <strong><code>http://10.0.0.1</code></strong> in your browser to access the setup page and set your own Wi-Fi password.</li>
+      </ol>
+      <div class="actions">
+        <a class="primary" href="http://10.0.0.1" target="_blank" rel="noopener">Open 10.0.0.1 ↗</a>
+        <button type="button" class="secondary" id="done-close">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap footer">
+    <a class="brand" href="index.html"><img src="assets/airkeys.svg" alt="" width="26" height="26">AirKeys</a>
+    <span>MIT License</span>
+    <a href="https://github.com/Rsh-y/AirKeys">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>
